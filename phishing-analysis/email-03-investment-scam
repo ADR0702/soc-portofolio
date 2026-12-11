@@ -1,0 +1,34 @@
+# Email 03 - German investment scam
+
+Source: rf-peixoto/phishing_pot. I opened the email only as text in Notepad and didn't click anything.
+
+**Subject:** Stunden nach der Ausstrahlung ausverkauft - jetzt wieder verfugbar (Sold out hours after the broadcast, available again now)
+**From:** newsletters.fcjyr@fzvi65by0.belgischtrekpaard[.]com
+**Reply-To:** none
+**Date:** 16 Apr 2026
+
+## What I found
+
+The real sending IP is 112.213.34.105 (Mammoth hosting, Australia). AbuseIPDB score is 0, but one report mentions the same domain used in the email links.
+
+The server said its name was investingplatforms[.]com, but nslookup on the IP shows portal.agmon.com[.]au. So the name was fake.
+
+SPF, DKIM and DMARC all passed, but Microsoft still put the email in Junk with spam score 9 out of 9.
+
+The email is almost only images, with one line of text in German: "See for yourself why all 5 investors were convinced". It uses the name of a German TV show with investors (Die Höhle der Löwen) to look trustworthy.
+
+All links go to a subdomain of investingplatforms[.]com. On urlscan.io the link redirected to a fake news page with "This link is not allowed to be clicked!" in the URL. This is cloaking: scanners get a harmless page, real victims get the scam. VirusTotal shows 0/67 for the domain.
+
+## Verdict
+
+Malicious. Investment scam using a fake TV show name.
+
+## IOCs
+
+- 112.213.34.105
+- investingplatforms[.]com
+- belgischtrekpaard[.]com
+
+## What I learned
+
+Passing SPF/DKIM/DMARC and 0 detections don't mean an email is safe. nslookup shows the real name of a server. If urlscan shows a random harmless page, it can be cloaking.

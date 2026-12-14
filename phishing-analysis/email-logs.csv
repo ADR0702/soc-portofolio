@@ -1,0 +1,56 @@
+timestamp,sender,sender_domain,return_path,recipient,subject,src_ip,spf,dkim,dmarc,scl,action,url_domain,attachment,size_kb
+2026-12-12T07:15:09Z,andrei.popescu@novatech.ro,novatech.ro,novatech.ro,radu.stan@novatech.ro,Petrecerea de Craciun,10.10.5.20,pass,pass,pass,-1,Delivered,,,54
+2026-12-12T07:22:07Z,no-reply@github.com,github.com,github.com,maria.ionescu@novatech.ro,[GitHub] A new pull request was opened,192.30.252.121,pass,pass,pass,1,Delivered,github.com,,61
+2026-12-12T07:29:22Z,cristi.nistor@novatech.ro,novatech.ro,novatech.ro,andrei.popescu@novatech.ro,Petrecerea de Craciun,10.10.5.20,pass,pass,pass,-1,Delivered,,,36
+2026-12-12T07:35:58Z,no-reply@github.com,github.com,github.com,elena.marin@novatech.ro,[GitHub] A new pull request was opened,192.30.252.21,pass,pass,pass,1,Delivered,github.com,,79
+2026-12-12T07:45:16Z,mihai.tudor@novatech.ro,novatech.ro,novatech.ro,maria.ionescu@novatech.ro,Prezentare Q4,10.10.5.20,pass,pass,pass,-1,Delivered,,prezentare.pptx,79
+2026-12-12T07:55:22Z,msonlineservicesteam@microsoftonline.com,microsoftonline.com,microsoftonline.com,elena.marin@novatech.ro,Your Microsoft 365 invoice is ready,40.107.22.105,pass,pass,pass,1,Delivered,portal.office.com,,20
+2026-12-12T08:18:07Z,andrei.popescu@novatech.ro,novatech.ro,novatech.ro,vlad.dobre@novatech.ro,Concediu decembrie,10.10.5.20,pass,pass,pass,-1,Delivered,,,48
+2026-12-12T08:37:44Z,noreply@emag.ro,emag.ro,emag.ro,vlad.dobre@novatech.ro,Comanda ta a fost livrata,185.95.168.73,pass,pass,pass,1,Delivered,emag.ro,,31
+2026-12-12T08:49:49Z,no-reply@accounts.google.com,accounts.google.com,google.com,ana.georgescu@novatech.ro,Security alert for your account,209.85.220.234,pass,pass,pass,1,Delivered,accounts.google.com,,51
+2026-12-12T09:09:07Z,no-reply@github.com,github.com,github.com,maria.ionescu@novatech.ro,[GitHub] A new pull request was opened,192.30.252.141,pass,pass,pass,1,Delivered,github.com,,61
+2026-12-12T09:14:10Z,info@mail.shilopar.com,mail.shilopar.com,mail.shilopar.com,radu.stan@novatech.ro,Iemand wil je ontmoeten!,51.75.86.68,pass,pass,pass,1,Delivered,whenthefork.com,,18
+2026-12-12T09:14:17Z,info@mail.shilopar.com,mail.shilopar.com,mail.shilopar.com,vlad.dobre@novatech.ro,Iemand wil je ontmoeten!,51.75.86.68,pass,pass,pass,1,Delivered,whenthefork.com,,28
+2026-12-12T09:14:24Z,info@mail.shilopar.com,mail.shilopar.com,mail.shilopar.com,mihai.tudor@novatech.ro,Iemand wil je ontmoeten!,51.75.86.68,pass,pass,pass,1,Delivered,whenthefork.com,,29
+2026-12-12T09:19:55Z,ana.georgescu@novatech.ro,novatech.ro,novatech.ro,cristi.nistor@novatech.ro,Sedinta de luni,10.10.5.20,pass,pass,pass,-1,Delivered,,,79
+2026-12-12T09:35:16Z,no-reply@accounts.google.com,accounts.google.com,google.com,ana.georgescu@novatech.ro,Security alert for your account,209.85.220.158,pass,pass,pass,1,Delivered,accounts.google.com,,66
+2026-12-12T09:43:09Z,vlad.dobre@novatech.ro,novatech.ro,novatech.ro,mihai.tudor@novatech.ro,Re: acces VPN,10.10.5.20,pass,pass,pass,-1,Delivered,,,15
+2026-12-12T09:57:50Z,msonlineservicesteam@microsoftonline.com,microsoftonline.com,microsoftonline.com,ana.georgescu@novatech.ro,Your Microsoft 365 invoice is ready,40.107.22.82,pass,pass,pass,1,Delivered,portal.office.com,,57
+2026-12-12T10:13:51Z,noreply@emag.ro,emag.ro,emag.ro,radu.stan@novatech.ro,Comanda ta a fost livrata,185.95.168.166,pass,pass,pass,1,Delivered,emag.ro,,22
+2026-12-12T10:33:54Z,vlad.dobre@novatech.ro,novatech.ro,novatech.ro,radu.stan@novatech.ro,Re: acces VPN,10.10.5.20,pass,pass,pass,-1,Delivered,,raport.xlsx,58
+2026-12-12T10:51:52Z,no-reply@github.com,github.com,github.com,radu.stan@novatech.ro,[GitHub] A new pull request was opened,192.30.252.124,pass,pass,pass,1,Delivered,github.com,,59
+2026-12-12T11:02:05Z,info@gazelle-prijs.com,gazelle-prijs.com,focusguilds2012.com,elena.marin@novatech.ro,Gefeliciteerd! Je hebt een Gazelle fiets gewonnen,54.38.169.130,temperror,none,none,6,Junk,kubetweb.shop,,24
+2026-12-12T11:02:14Z,info@gazelle-prijs.com,gazelle-prijs.com,focusguilds2012.com,ana.georgescu@novatech.ro,Gefeliciteerd! Je hebt een Gazelle fiets gewonnen,54.38.169.130,temperror,none,none,6,Junk,kubetweb.shop,,11
+2026-12-12T11:14:09Z,alerts@bancatransilvania.ro,bancatransilvania.ro,bancatransilvania.ro,mihai.tudor@novatech.ro,Extras de cont noiembrie 2026,193.231.252.81,pass,pass,pass,1,Delivered,,extras.pdf,61
+2026-12-12T11:30:52Z,messages-noreply@linkedin.com,linkedin.com,bounce.linkedin.com,radu.stan@novatech.ro,You appeared in 9 searches this week,108.174.0.31,pass,pass,pass,1,Delivered,linkedin.com,,30
+2026-12-12T11:40:06Z,no-reply@github.com,github.com,github.com,ana.georgescu@novatech.ro,[GitHub] A new pull request was opened,192.30.252.222,pass,pass,pass,1,Delivered,github.com,,83
+2026-12-12T11:50:22Z,radu.stan@novatech.ro,novatech.ro,novatech.ro,ana.georgescu@novatech.ro,Prezentare Q4,10.10.5.20,pass,pass,pass,-1,Delivered,,prezentare.pptx,86
+2026-12-12T12:05:30Z,no-reply@accounts.google.com,accounts.google.com,google.com,diana.lazar@novatech.ro,Security alert for your account,209.85.220.177,pass,pass,pass,1,Delivered,accounts.google.com,,14
+2026-12-12T12:25:27Z,msonlineservicesteam@microsoftonline.com,microsoftonline.com,microsoftonline.com,mihai.tudor@novatech.ro,Your Microsoft 365 invoice is ready,40.107.22.110,pass,pass,pass,1,Delivered,portal.office.com,,58
+2026-12-12T12:42:52Z,cristi.nistor@novatech.ro,novatech.ro,novatech.ro,andrei.popescu@novatech.ro,Raport saptamanal,10.10.5.20,pass,pass,pass,-1,Delivered,,,34
+2026-12-12T13:02:02Z,diana.lazar@novatech.ro,novatech.ro,novatech.ro,andrei.popescu@novatech.ro,Sedinta de luni,10.10.5.20,pass,pass,pass,-1,Delivered,,,80
+2026-12-12T13:11:36Z,ioana.matei@novatech.ro,novatech.ro,novatech.ro,andrei.popescu@novatech.ro,Sedinta de luni,10.10.5.20,pass,pass,pass,-1,Delivered,,raport.xlsx,86
+2026-12-12T13:28:45Z,noreply@emag.ro,emag.ro,emag.ro,diana.lazar@novatech.ro,Comanda ta a fost livrata,185.95.168.103,pass,pass,pass,1,Delivered,emag.ro,,68
+2026-12-12T13:36:52Z,alerts@bancatransilvania.ro,bancatransilvania.ro,bancatransilvania.ro,ana.georgescu@novatech.ro,Extras de cont noiembrie 2026,193.231.252.133,pass,pass,pass,1,Delivered,,extras.pdf,47
+2026-12-12T13:44:01Z,ioana.matei@novatech.ro,novatech.ro,novatech.ro,vlad.dobre@novatech.ro,Concediu decembrie,10.10.5.20,pass,pass,pass,-1,Delivered,,raport.xlsx,74
+2026-12-12T13:47:33Z,news@nl.belgischtrekpaard.com,nl.belgischtrekpaard.com,bounce.belgischtrekpaard.com,andrei.popescu@novatech.ro,"Die Höhle der Löwen: Investition, die alle schockiert",112.213.34.105,pass,pass,pass,9,Junk,xn--nvestingplatforms-xzb.com,,27
+2026-12-12T13:49:14Z,no-reply@accounts.google.com,accounts.google.com,google.com,ioana.matei@novatech.ro,Security alert for your account,209.85.220.47,pass,pass,pass,1,Delivered,accounts.google.com,,77
+2026-12-12T13:55:02Z,msonlineservicesteam@microsoftonline.com,microsoftonline.com,microsoftonline.com,maria.ionescu@novatech.ro,Your Microsoft 365 invoice is ready,40.107.22.188,pass,pass,pass,1,Delivered,portal.office.com,,41
+2026-12-12T14:16:25Z,noreply@emag.ro,emag.ro,emag.ro,elena.marin@novatech.ro,Comanda ta a fost livrata,185.95.168.146,pass,pass,pass,1,Delivered,emag.ro,,77
+2026-12-12T14:37:46Z,no-reply@accounts.google.com,accounts.google.com,google.com,elena.marin@novatech.ro,Security alert for your account,209.85.220.216,pass,pass,pass,1,Delivered,accounts.google.com,,38
+2026-12-12T14:55:33Z,messages-noreply@linkedin.com,linkedin.com,bounce.linkedin.com,mihai.tudor@novatech.ro,You appeared in 9 searches this week,108.174.0.136,pass,pass,pass,1,Delivered,linkedin.com,,53
+2026-12-12T15:00:34Z,alerts@bancatransilvania.ro,bancatransilvania.ro,bancatransilvania.ro,vlad.dobre@novatech.ro,Extras de cont noiembrie 2026,193.231.252.59,pass,pass,pass,1,Delivered,,extras.pdf,85
+2026-12-12T15:17:02Z,msonlineservicesteam@microsoftonline.com,microsoftonline.com,microsoftonline.com,ioana.matei@novatech.ro,Your Microsoft 365 invoice is ready,40.107.22.103,pass,pass,pass,1,Delivered,portal.office.com,,18
+2026-12-12T15:29:08Z,elena.marin@novatech.ro,novatech.ro,novatech.ro,cristi.nistor@novatech.ro,Raport saptamanal,10.10.5.20,pass,pass,pass,-1,Delivered,,,87
+2026-12-12T15:31:02Z,it-support@micros0ft-security.com,micros0ft-security.com,micros0ft-security.com,andrei.popescu@novatech.ro,Action required: your password expires today,185.234.72.19,fail,none,fail,4,Delivered,micros0ft-security.com,Password_Reset.htm,14
+2026-12-12T15:31:13Z,it-support@micros0ft-security.com,micros0ft-security.com,micros0ft-security.com,maria.ionescu@novatech.ro,Action required: your password expires today,185.234.72.19,fail,none,fail,4,Delivered,micros0ft-security.com,Password_Reset.htm,14
+2026-12-12T15:31:24Z,it-support@micros0ft-security.com,micros0ft-security.com,micros0ft-security.com,radu.stan@novatech.ro,Action required: your password expires today,185.234.72.19,fail,none,fail,4,Delivered,micros0ft-security.com,Password_Reset.htm,14
+2026-12-12T15:31:35Z,it-support@micros0ft-security.com,micros0ft-security.com,micros0ft-security.com,elena.marin@novatech.ro,Action required: your password expires today,185.234.72.19,fail,none,fail,4,Delivered,micros0ft-security.com,Password_Reset.htm,14
+2026-12-12T15:31:46Z,it-support@micros0ft-security.com,micros0ft-security.com,micros0ft-security.com,vlad.dobre@novatech.ro,Action required: your password expires today,185.234.72.19,fail,none,fail,4,Delivered,micros0ft-security.com,Password_Reset.htm,14
+2026-12-12T15:31:57Z,it-support@micros0ft-security.com,micros0ft-security.com,micros0ft-security.com,ioana.matei@novatech.ro,Action required: your password expires today,185.234.72.19,fail,none,fail,4,Delivered,micros0ft-security.com,Password_Reset.htm,14
+2026-12-12T15:32:08Z,it-support@micros0ft-security.com,micros0ft-security.com,micros0ft-security.com,cristi.nistor@novatech.ro,Action required: your password expires today,185.234.72.19,fail,none,fail,4,Delivered,micros0ft-security.com,Password_Reset.htm,14
+2026-12-12T15:32:19Z,it-support@micros0ft-security.com,micros0ft-security.com,micros0ft-security.com,ana.georgescu@novatech.ro,Action required: your password expires today,185.234.72.19,fail,none,fail,4,Delivered,micros0ft-security.com,Password_Reset.htm,14
+2026-12-12T15:34:38Z,noreply@emag.ro,emag.ro,emag.ro,maria.ionescu@novatech.ro,Comanda ta a fost livrata,185.95.168.223,pass,pass,pass,1,Delivered,emag.ro,,23
+2026-12-12T15:52:28Z,messages-noreply@linkedin.com,linkedin.com,bounce.linkedin.com,ana.georgescu@novatech.ro,You appeared in 9 searches this week,108.174.0.237,pass,pass,pass,1,Delivered,linkedin.com,,30
+2026-12-12T16:11:18Z,no-reply@github.com,github.com,github.com,cristi.nistor@novatech.ro,[GitHub] A new pull request was opened,192.30.252.128,pass,pass,pass,1,Delivered,github.com,,59
+2026-12-12T16:58:40Z,billing@factura-online.top,factura-online.top,factura-online.top,diana.lazar@novatech.ro,Factura restanta #88213,185.234.72.19,softfail,none,fail,8,Quarantined,,Factura_88213.html,22

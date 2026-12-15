@@ -1,49 +1,67 @@
-Email threat hunt in Splunk and Microsoft Sentinel
-Goal
-I wanted to practice the same investigation in both SIEMs I see most often in Junior SOC job ads, Splunk (SPL) and Microsoft Sentinel (KQL), using one set of email logs.
+# SPL practice: digging deeper into the email logs
 
-Data
-I used a simulated email gateway log for a fictional company, novatech.ro: 55 emails received on 12 Dec 2026. Each row has the sender, recipient, subject, source IP, SPF/DKIM/DMARC results, spam score and what the gateway did with the email (Delivered, Junk or Quarantined). The file is here: email-logs.csv
+Same data as the main hunt (55 simulated emails for novatech.ro on 12 Dec 2026, index `email`). This time I focused on new SPL commands and used them to answer questions an L1 analyst would actually ask.
 
-In Splunk I uploaded the CSV into an index called email (Splunk Free license). In Sentinel I read the same file straight from GitHub with externaldata, inside a Log Analytics workspace on an Azure for Students subscription.
+## New things I learned
+- `field=*` keeps only events where the field has a value. The asterisk is a wildcard, so `sender_domain=*micros*` matches anything that contains "micros".
+- `field!=value` keeps everything except that value.
+- `stats values(field)` lists the unique values in each group, `stats dc(field)` counts how many different values there are.
+- `sort -count` only works if there is a column called `count`, so I need `count` in my `stats`.
 
-Hunt 1: emails that failed authentication but still reached the inbox
-My question was simple: which emails failed SPF or DMARC and were still delivered to users?
+## Emails with attachments
+```
+index=email attachment=*
+| stats values(attachment) by action
+```
+17 emails had an attachment. Among the delivered ones there was Password_Reset.htm. An .htm file opens in the browser and can hold a fake login page by itself, without any link, which is why it gets past URL filters.
 
-SPL:
+## Emails from outside the company that reached the inbox
+```
+index=email action=Delivered sender_domain!=novatech.ro
+| stats count dc(sender) values(sender)
+```
+38 emails from 8 different external senders.
 
-index=email (spf=fail OR dmarc=fail) action=Delivered
-| table sender recipient subject spf dmarc action
-KQL:
-
-Emails
-| where action == "Delivered" and (spf == "fail" or dmarc == "fail")
-| project sender, recipient, subject, spf, dmarc, action
-Both returned 8 emails, all from it-support@micros0ft-security.com (a zero instead of the letter o), with the subject "Action required: your password expires today" and an attachment called Password_Reset.htm. They were sent to 8 different employees in less than two minutes. This is a credential phishing campaign that got past the filter.
-
-Without the action=Delivered filter I got 9 results. The extra one was a fake invoice from factura-online.top that the gateway had already quarantined, so nobody received it. It came from the same IP as the fake Microsoft emails, 185.234.72.19.
-
-Hunt 2: who sent the most emails
-SPL:
-
+## Which IPs sent the most emails
+```
 index=email
-| stats count by sender
+| stats count by src_ip
 | sort -count
+```
+The top one was 10.10.5.20, a private IP, so that is the internal mail server. Second was 185.234.72.19 with 9 emails, which is the attacker.
 
+## What the attacker IP sent
+```
+index=email src_ip="185.234.72.19"
+| stats values(subject) by sender
+```
+Two different senders from the same IP: the fake Microsoft password email and a fake overdue invoice. The attacker changed the name and domain but kept the same server, so blocking the IP matters more than blocking one domain.
 
-KQL:
+## Who received the fake Microsoft email
+```
+index=email sender_domain=micros0ft-security.com
+| stats count dc(recipient) values(recipient)
+```
+8 emails to 8 different employees, one each. This is the list I would hand to IT for password resets.
 
-Emails
-| summarize count() by sender
-| sort by count_ desc
-The top sender was again it-support@micros0ft-security.com with 8 emails, more than GitHub or Microsoft's real notification addresses. Just counting by sender was enough to spot the campaign.
+## Finding lookalike domains
+```
+index=email sender_domain=*micros*
+| stats count by sender_domain
+```
+Two domains came back: microsoftonline.com (real) and micros0ft-security.com (fake, zero instead of o). If I had searched for `*microsoft*` the fake one would not have shown up at all, so I learned to search a bit wider than I think I need to.
 
-What I would do next
-As an L1 analyst I would escalate this as a phishing incident. The attacker wants passwords, so the most urgent step is to reset the passwords and revoke active sessions for any user who clicked or opened the attachment. After that I would remove the email from all 8 mailboxes and block the domain micros0ft-security.com and the IP 185.234.72.19.
+## Old IOCs showing up again
+```
+index=email action=Junk
+| stats values(url_domain) by sender
+```
+Two link domains from my earlier phishing analyses appeared here: kubetweb.shop (Gazelle prize scam) and the Punycode version of investingplatforms.com (the fake "Höhle der Löwen" investment scam). This is what an analyst does after finding an IOC: search the SIEM to see where else it shows up.
 
-What I learned
-In SPL a space between filters means AND, and I need parentheses around OR conditions.
-table in SPL and project in KQL do the same thing, they choose the columns. Filters choose the rows.
-In KQL == is case sensitive. action == "junk" returns nothing when the data says "Junk", and an empty result can make you think there is no attack. =~ ignores case.
-stats count by and summarize count() by group rows and count them, which is a quick way to find a spike from one sender.
-stats sorts alphabetically by default, so I have to sort by the count myself to see the biggest sender first.
+## Which employee was targeted the most
+```
+index=email
+| stats count dc(sender) by recipient
+| sort -count
+```
+ana.georgescu received 9 emails from 8 different senders, including the Gazelle scam (Junk) and the fake Microsoft email (Inbox), so she is on the list to check for clicks.

@@ -1,0 +1,50 @@
+Ticket #1042: phishing triage in Splunk
+The ticket
+"ana.georgescu reported a strange email asking her to reset her password today. She asked if it is safe to click."
+
+I treated this like a real L1 ticket. The data is a simulated email gateway log for a fictional company, novatech.ro: 55 emails received on 12 Dec 2026, loaded into Splunk (index email). The file is in this folder: email-logs.csv
+
+Step 1: find the reported email
+I started from what the user told me: the recipient was Ana, the sender was outside the company and the subject was about a password.
+
+index=email recipient="ana.georgescu@novatech.ro" sender_domain!=novatech.ro subject=*password*
+| table sender dmarc spf dkim action sender_domain url_domain src_ip
+One email came back, from it-support@micros0ft-security.com (a zero instead of the letter o), sent from 185.234.72.19.
+
+Step 2: is it legitimate?
+SPF failed, DMARC failed and there was no DKIM signature. The domain imitates Microsoft and the link points to the same fake domain. It still landed in her inbox. Verdict: phishing.
+
+Step 3: what else came from the same IP
+I searched by IP and not only by domain, because an attacker can change domains but often keeps the same server.
+
+index=email src_ip=185.234.72.19
+| stats count values(subject) by sender
+This showed 9 emails from two different senders on the same IP: the fake Microsoft password email and a fake overdue invoice from billing@factura-online.top. So this was not a single email to Ana, it was a campaign against the company using two identities.
+
+Step 4: who else received it in their inbox
+index=email src_ip=185.234.72.19 action=Delivered
+| table recipient subject
+8 employees received the fake password email in their inbox. The fake invoice was sent only to Diana and the gateway quarantined it, so she never saw it.
+
+Step 5: one search that sums up the whole incident
+index=email src_ip=185.234.72.19
+| stats count dc(recipient) values(recipient) values(subject) values(action) by src_ip sender
+One line per attacker identity, with the number of emails, how many people got them, who they were, the subject and what the gateway did with them. This is what I would paste into the ticket.
+
+Closing note
+IP 185.234.72.19 ran a phishing campaign against the company using two fake senders. it-support@micros0ft-security.com sent "Action required: your password expires today" to 8 employees and all 8 emails reached the inbox, so the goal was to steal login credentials. billing@factura-online.top sent "Factura restanta #88213" to one employee, aiming for a fake payment, but that email was quarantined.
+
+Affected users (email delivered): ana.georgescu, andrei.popescu, cristi.nistor, elena.marin, ioana.matei, maria.ionescu, radu.stan, vlad.dobre.
+
+What I recommend:
+
+Block the IP 185.234.72.19 and both domains, micros0ft-security.com and factura-online.top.
+Remove the fake email from all 8 inboxes.
+Check who clicked the link or opened the Password_Reset.htm attachment. Those users come first.
+Reset passwords for the 8 recipients and sign them out of all sessions.
+Enable MFA with an authenticator app if it is not already on.
+What I learned
+Start the search from what the user reported, then widen it step by step.
+Pivot on the IP, not just the domain. It revealed a second fake sender I would have missed.
+In stats, leaving out by gives one answer for everything, while by sender gives one row per sender.
+count counts emails, dc() counts different people, values() lists them.

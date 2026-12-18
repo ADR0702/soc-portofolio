@@ -1,0 +1,3 @@
+"src_ip",sender,"count(recipient)","dc(recipient)","values(recipient)","values(subject)","values(action)"
+"185.234.72.19","billing@factura-online.top",1,1,"diana.lazar@novatech.ro","Factura restanta #88213",Quarantined
+"185.234.72.19","it-support@micros0ft-security.com",8,8,"ana.georgescu@novatech.ro andrei.popescu@novatech.ro cristi.nistor@novatech.ro elena.marin@novatech.ro ioana.matei@novatech.ro maria.ionescu@novatech.ro radu.stan@novatech.ro vlad.dobre@novatech.ro","Action required: your password expires today",Delivered
